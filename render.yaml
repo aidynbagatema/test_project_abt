@@ -1,0 +1,36 @@
+# Render Blueprint: Dashboard -> New -> Blueprint -> выбрать этот репозиторий.
+services:
+  - type: web
+    name: testing-system
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /healthz
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: Database__Provider
+        value: Postgres
+      - key: ConnectionStrings__Default
+        fromDatabase:
+          name: testing-db
+          property: connectionString
+      # Ключи: Render генерирует 256-битное base64-значение (= 32 байта), все четыре разные.
+      # Не меняйте TS_ENCRYPTION_KEY после первого запуска: сохранённые вопросы станут нечитаемыми.
+      - key: TS_ENCRYPTION_KEY
+        generateValue: true
+      - key: TS_SIGNING_KEY
+        generateValue: true
+      - key: TS_AUDIT_KEY
+        generateValue: true
+      - key: TS_JWT_KEY
+        generateValue: true
+      # Пароль первого администратора (логин admin): >= 10 символов, 3 вида символов. Задаётся вручную в Dashboard.
+      - key: TS_ADMIN_PASSWORD
+        sync: false
+
+databases:
+  - name: testing-db
+    plan: free
+    databaseName: testing
+    user: testing

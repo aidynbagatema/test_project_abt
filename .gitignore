@@ -1,0 +1,32 @@
+# сборка
+bin/
+obj/
+TestResults/
+*.user
+.vs/
+.idea/
+
+# секреты — не коммитить ни при каких условиях
+.env
+.env.*
+!.env.example
+.dev-keys.json
+secrets.json
+appsettings.*.local.json
+*.pfx
+*.pem
+*.key
+
+# данные и копии БД
+*.db
+*.db-shm
+*.db-wal
+*.db.old-*
+*.db-shm*
+*.sqlite*
+backups/
+
+# фронтенд
+node_modules/
+dist/
+*.local

@@ -1,0 +1,16 @@
+**/bin/
+**/obj/
+**/node_modules/
+web/dist/
+.git/
+.env
+.env.*
+!.env.example
+.dev-keys.json
+*.db
+*.db-shm
+*.db-wal
+*.db.old-*
+**/backups/
+tests/
+docs/
