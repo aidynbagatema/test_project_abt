@@ -21,7 +21,9 @@ public sealed class ResultSigner : IResultSigner
         a.Id.ToString("D"), a.StudentId.ToString("D"), a.TestId.ToString("D"),
         a.Score.ToString("0.0000", CultureInfo.InvariantCulture),
         a.MaxScore.ToString("0.0000", CultureInfo.InvariantCulture),
-        (a.FinishedAt.HasValue ? DateTime.SpecifyKind(a.FinishedAt.Value, DateTimeKind.Utc).Ticks : 0)
+        // Округление до микросекунд: PostgreSQL хранит timestamp с точностью 1 мкс, а DateTime — 100 нс.
+        // Без этого подпись, посчитанная до записи, не совпадает с подписью после чтения из Postgres (SQLite хранит полную точность).
+        (a.FinishedAt.HasValue ? DateTime.SpecifyKind(a.FinishedAt.Value, DateTimeKind.Utc).Ticks / 10 * 10 : 0)
             .ToString(CultureInfo.InvariantCulture) }
         // Статус ручной проверки входит в подпись, только если он есть: подписи прежних результатов остаются действительными.
         .Concat(a.ReviewState == ReviewState.None ? Array.Empty<string>() : new[] { "R:" + a.ReviewState }));
